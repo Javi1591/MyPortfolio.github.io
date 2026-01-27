@@ -381,7 +381,7 @@ if (contactForm) {
             formStatus.style.display = 'none';
             
             // Send email using EmailJS
-            const serviceID = 'service_fc5k66s'; // Get from EmailJS dashboard
+            const serviceID = 'service_gp1w87b'; // Get from EmailJS dashboard
             const templateID = 'template_xc6rk68'; // Get from EmailJS dashboard
             
             emailjs.sendForm(serviceID, templateID, contactForm)
