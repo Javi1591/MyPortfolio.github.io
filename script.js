@@ -1,32 +1,41 @@
 // Mobile Menu Toggle
 const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
 const navMenu = document.querySelector('.nav-menu');
+const navLinks = document.querySelectorAll('.nav-link');
 
-mobileMenuToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    
-    // Animate hamburger menu
-    const spans = mobileMenuToggle.querySelectorAll('span');
-    if (navMenu.classList.contains('active')) {
-        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-        spans[1].style.opacity = '0';
-        spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
-    } else {
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
-    }
-});
+// Check if elements exist before adding event listeners
+if (mobileMenuToggle && navMenu) {
+    mobileMenuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        mobileMenuToggle.setAttribute('aria-expanded', navMenu.classList.contains('active'));
+        
+        // Animate hamburger menu
+        const spans = mobileMenuToggle.querySelectorAll('span');
+        if (navMenu.classList.contains('active')) {
+            spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+            spans[1].style.opacity = '0';
+            spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+        } else {
+            spans[0].style.transform = 'none';
+            spans[1].style.opacity = '1';
+            spans[2].style.transform = 'none';
+        }
+    });
+}
 
 // Close mobile menu when clicking on a link
-const navLinks = document.querySelectorAll('.nav-link');
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        const spans = mobileMenuToggle.querySelectorAll('span');
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
+        if (navMenu && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+            if (mobileMenuToggle) {
+                mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                const spans = mobileMenuToggle.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        }
     });
 });
 
@@ -39,9 +48,10 @@ navLinks.forEach(link => {
         if (targetId && targetId.startsWith('#')) {
             e.preventDefault();
             const targetSection = document.querySelector(targetId);
+            const navbar = document.querySelector('.navbar');
             
-            if (targetSection) {
-                const navbarHeight = document.querySelector('.navbar').offsetHeight;
+            if (targetSection && navbar) {
+                const navbarHeight = navbar.offsetHeight;
                 const targetPosition = targetSection.offsetTop - navbarHeight;
                 
                 window.scrollTo({
@@ -93,65 +103,102 @@ galleryItems.forEach((item, index) => {
     item.style.animationDelay = `${index * 0.1}s`;
 });
 
+// Utility: Debounce function for performance
+function debounce(func, wait = 10) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
 // Navbar background change on scroll
 const navbar = document.querySelector('.navbar');
 let lastScroll = 0;
 
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    // Add shadow when scrolled
-    if (currentScroll > 100) {
-        navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.2)';
-    } else {
-        navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-    }
-    
-    lastScroll = currentScroll;
-});
-
-// Active navigation link highlight
-window.addEventListener('scroll', () => {
-    const sections = document.querySelectorAll('.section, .hero');
-    const navbarHeight = navbar.offsetHeight;
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - navbarHeight - 100;
-        const sectionBottom = sectionTop + section.offsetHeight;
-        const scrollPosition = window.scrollY;
+// Navbar background change on scroll (debounced)
+if (navbar) {
+    const handleNavbarScroll = debounce(() => {
+        const currentScroll = window.pageYOffset;
         
-        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-            const sectionId = section.getAttribute('id');
-            if (sectionId) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${sectionId}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
+        // Add shadow when scrolled
+        if (currentScroll > 100) {
+            navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.2)';
+        } else {
+            navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
         }
-    });
-});
+        
+        lastScroll = currentScroll;
+    }, 10);
+    
+    window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+}
+
+// Active navigation link highlight (debounced)
+if (navbar && navLinks.length > 0) {
+    const handleActiveLink = debounce(() => {
+        const sections = document.querySelectorAll('.section, .hero');
+        const navbarHeight = navbar.offsetHeight;
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - navbarHeight - 100;
+            const sectionBottom = sectionTop + section.offsetHeight;
+            const scrollPosition = window.scrollY;
+            
+            if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                const sectionId = section.getAttribute('id');
+                if (sectionId) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            }
+        });
+    }, 100);
+    
+    window.addEventListener('scroll', handleActiveLink, { passive: true });
+}
 
 // Parallax effect for hero section
 const hero = document.querySelector('.hero');
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    if (hero && scrolled < window.innerHeight) {
-        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-    }
-});
+if (hero) {
+    const handleParallax = debounce(() => {
+        const scrolled = window.pageYOffset;
+        if (scrolled < window.innerHeight) {
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        }
+    }, 10);
+    
+    window.addEventListener('scroll', handleParallax, { passive: true });
+}
 
 // Gallery item click effect
-galleryItems.forEach(item => {
-    item.addEventListener('click', () => {
-        item.style.transform = 'scale(0.95)';
-        setTimeout(() => {
-            item.style.transform = 'scale(1.05)';
-        }, 100);
+if (galleryItems.length > 0) {
+    galleryItems.forEach(item => {
+        item.addEventListener('click', function() {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+        
+        // Add keyboard support
+        item.setAttribute('tabindex', '0');
+        item.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+            }
+        });
     });
-});
+}
 
 // Add animation to progress bar when visible
 const progressBar = document.querySelector('.progress-fill');
@@ -175,23 +222,27 @@ if (progressBar) {
 
 // Smooth scroll to top when clicking logo
 const logo = document.querySelector('.logo');
-logo.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+if (logo) {
+    logo.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
     });
-});
+}
 
-// Add loading animation
+// Page load fade-in effect
 window.addEventListener('load', () => {
-    document.body.style.opacity = '0';
-    setTimeout(() => {
-        document.body.style.transition = 'opacity 0.5s ease';
-        document.body.style.opacity = '1';
-    }, 100);
+    document.body.classList.add('loaded');
+    
+    // Update copyright year dynamically
+    const currentYearElement = document.getElementById('currentYear');
+    if (currentYearElement) {
+        currentYearElement.textContent = new Date().getFullYear();
+    }
 });
 
-// Console log for Game Developer
+// Development console messages
 console.log('%c🎮 Game Developer Portfolio', 'color: #0021A5; font-size: 20px; font-weight: bold;');
 console.log('%c🐊 Go Gators!', 'color: #FA4616; font-size: 16px; font-weight: bold;');

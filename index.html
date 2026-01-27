@@ -3,40 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Xavier Nazario - Game Developer Portfolio">
-    <title>Xavier Nazario</title>
+    <meta name="description" content="Xavier Nazario - Aspiring Game Developer & Software Engineer specializing in C#, C++, Java, and JavaScript. View my portfolio of game development projects and applications.">
+    <meta name="keywords" content="Xavier Nazario, Game Developer, Software Engineer, C#, C++, Java, JavaScript, Portfolio, RuneLite Plugin">
+    <meta name="author" content="Xavier Nazario">
+    <meta name="theme-color" content="#0021A5">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://javi1591.github.io/MyPortfolio.github.io/">
+    <meta property="og:title" content="Xavier Nazario - Game Developer Portfolio">
+    <meta property="og:description" content="Aspiring game developer with expertise in C#, C++, and Java. Explore my projects and development journey.">
+    <meta property="og:image" content="https://javi1591.github.io/MyPortfolio.github.io/images/Profile_Picture.jpg">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Xavier Nazario - Game Developer Portfolio">
+    <meta name="twitter:description" content="Aspiring game developer with expertise in C#, C++, and Java.">
+    
+    <title>Xavier Nazario - Game Developer Portfolio</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://github.com">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/Profile_Picture.jpg">
+    
+    <!-- Structured Data / Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Xavier Nazario",
+        "jobTitle": "Aspiring Game Developer",
+        "description": "Game developer and software engineer with expertise in C#, C++, Java, and JavaScript",
+        "url": "https://javi1591.github.io/MyPortfolio.github.io/",
+        "sameAs": [
+            "https://github.com/Javi1591",
+            "https://www.linkedin.com/in/xavier-nazario-44287b267/"
+        ],
+        "knowsAbout": ["Game Development", "C#", "C++", "Java", "JavaScript", "Software Engineering"]
+    }
+    </script>
 </head>
 <body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
         <div class="nav-container">
-            <div class="logo"><img src="images/Profile_Picture.jpg" alt="Profile Picture"></div>
-            <button class="mobile-menu-toggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
+            <a href="#" class="logo" aria-label="Xavier Nazario - Go to top">
+                <img src="images/Profile_Picture.jpg" alt="Xavier Nazario" width="50" height="50" loading="eager">
+            </a>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
             </button>
-            <ul class="nav-menu">
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#current-project" class="nav-link">Current Project</a></li>
-                <li><a href="#past-projects" class="nav-link">Past Projects</a></li>
-                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            <ul class="nav-menu" role="menubar">
+                <li role="none"><a href="#skills" class="nav-link" role="menuitem">Skills</a></li>
+                <li role="none"><a href="#current-project" class="nav-link" role="menuitem">Current Project</a></li>
+                <li role="none"><a href="#past-projects" class="nav-link" role="menuitem">Past Projects</a></li>
+                <li role="none"><a href="#gallery" class="nav-link" role="menuitem">Gallery</a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Hero Section with About Me -->
-    <section id="about" class="hero">
+    <main id="main-content">
+    <section id="about" class="hero" aria-labelledby="hero-title">
         <div class="hero-content fade-in">
-            <h1>Xavier Nazario</h1>
+            <h1 id="hero-title">Xavier Nazario</h1>
+            <p class="hero-subtitle" role="doc-subtitle">Aspiring Game Developer</p>
             <div class="hero-about-content">
                 <div class="hero-about-text fade-in-left">
                     <p>Hi, I'm Xavier Nazario, an aspiring game developer with a strong foundation in programming and team collaboration. My passion for game development started at a young age through my love of MMORPGs and computers, which sparked a curiosity about how games are built behind the scenes. Since then, I've focused on turning creative ideas into interactive experiences, blending technical problem-solving with thoughtful design.</p>
                 </div>
                 <div class="hero-about-image fade-in-right">
                     <div class="profile-placeholder">
-                        <img src="images/Profile_Picture.jpg" alt="Xavier Nazario">
+                        <img src="images/Profile_Picture.jpg" alt="Xavier Nazario - Game Developer" width="400" height="400" loading="eager">
                     </div>
                 </div>
             </div>
@@ -45,22 +89,17 @@
 
 
     <!-- Skills Section -->
-    <section id="skills" class="section skills-section">
+    <section id="skills" class="section skills-section" aria-labelledby="skills-title">
         <div class="container">
-            <h2 class="section-title">Skills</h2>
+            <h2 id="skills-title" class="section-title">Skills</h2>
             <div class="skills-grid">
                 <div class="skill-card fade-in">
-                    <div class="skill-icon">🎮</div>
-                    <h3>Game Design</h3>
-                    <p>Game Mechanics and Player Progression</p>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-icon">💻</div>
+                    <div class="skill-icon" role="img" aria-label="Programming">💻</div>
                     <h3>Programming</h3>
-                    <p>C#, C++, and JavaScript</p>
+                    <p>C#/C++, Python, and JavaScript</p>
                 </div>
                 <div class="skill-card fade-in">
-                    <div class="skill-icon">🤝</div>
+                    <div class="skill-icon" role="img" aria-label="Team Collaboration">🤝</div>
                     <h3>Team Collaboration</h3>
                     <p>Project Management - Agile Team Development and Collaboration</p>
                 </div>
@@ -69,13 +108,13 @@
     </section>
 
     <!-- Current Project Section -->
-    <section id="current-project" class="section current-project-section">
+    <section id="current-project" class="section current-project-section" aria-labelledby="current-project-title">
         <div class="container">
-            <h2 class="section-title">Current Project</h2>
+            <h2 id="current-project-title" class="section-title">Current Project</h2>
             <div class="current-project-content fade-in">
                 <div class="project-image">
                     <div class="image-placeholder">
-                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RuneLite Plugin Project Placeholder">
                             <rect width="400" height="300" fill="#0021A5"/>
                             <circle cx="200" cy="150" r="60" fill="#FA4616" opacity="0.8"/>
                             <rect x="150" y="100" width="100" height="100" fill="#fff" opacity="0.3"/>
@@ -103,37 +142,119 @@
     </section>
 
     <!-- Past Projects Section -->
-    <section id="past-projects" class="section past-projects-section">
+    <section id="past-projects" class="section past-projects-section" aria-labelledby="past-projects-title">
         <div class="container">
-            <h2 class="section-title">Past Projects</h2>
+            <h2 id="past-projects-title" class="section-title">Past Projects</h2>
             <div class="projects-grid">
                 <div class="project-card fade-in">
                     <div class="project-card-image">
-                        <img src="images/llfdeployteamview.png" alt="Little League Football Website">
+                        <img src="images/llfdeployteamview.png" alt="Little League Football Website Screenshot" width="400" height="300" loading="lazy">
                     </div>
                     <div class="project-card-content">
                         <h3>Little League Football Website</h3>
-                        <p>A simple website for managing little league football teams and schedules.</p>
-                        <div class="project-tags">
-                            <span class="tech-tag">C#</span>
-                            <span class="tech-tag">MVC</span>
+                        <p>A full-stack web application for managing little league football teams and schedules with SQL database integration.</p>
+                        <div class="project-tags" role="list" aria-label="Technologies used">
+                            <span class="tech-tag" role="listitem">C#</span>
+                            <span class="tech-tag" role="listitem">MVC</span>
+                            <span class="tech-tag" role="listitem">SQL</span>
                         </div>
+                        <a href="https://github.com/Javi1591/LittleLeagueFootball" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub →</a>
                     </div>
                 </div>
                 <div class="project-card fade-in">
                     <div class="project-card-image">
-                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="400" height="300" fill="#0021A5"/>
-                            <rect x="150" y="100" width="100" height="100" fill="#FA4616" opacity="0.8"/>
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JavaFX Data Visualization Project">
+                            <rect width="400" height="300" fill="#007396"/>
+                            <circle cx="200" cy="150" r="80" fill="#FA4616" opacity="0.8"/>
+                            <rect x="120" y="180" width="160" height="80" fill="#fff" opacity="0.3"/>
                         </svg>
                     </div>
                     <div class="project-card-content">
-                        <h3>Puzzle Kingdom</h3>
-                        <p>A puzzle game combining match-3 mechanics with strategic kingdom building elements.</p>
+                        <h3>JavaFX Data Visualization</h3>
+                        <p>Interactive data visualization application built with JavaFX for displaying and analyzing datasets with custom styling.</p>
+                        <div class="project-tags">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">JavaFX</span>
+                            <span class="tech-tag">CSS</span>
+                        </div>
+                        <a href="https://github.com/Javi1591/JavaFXDataSet" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-card-image">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Java Gradebook System Project">
+                            <rect width="400" height="300" fill="#5382a1"/>
+                            <polygon points="200,80 280,160 200,240 120,160" fill="#FA4616" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <div class="project-card-content">
+                        <h3>Java Gradebook System</h3>
+                        <p>Educational management tool for tracking student grades, calculating averages, and generating reports.</p>
+                        <div class="project-tags">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">File I/O</span>
+                        </div>
+                        <a href="https://github.com/Javi1591/JavaGradebook" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-card-image">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Linked List Implementation Project">
+                            <rect width="400" height="300" fill="#00599C"/>
+                            <circle cx="100" cy="150" r="30" fill="#FA4616"/>
+                            <circle cx="200" cy="150" r="30" fill="#FA4616"/>
+                            <circle cx="300" cy="150" r="30" fill="#FA4616"/>
+                            <line x1="130" y1="150" x2="170" y2="150" stroke="#fff" stroke-width="4"/>
+                            <line x1="230" y1="150" x2="270" y2="150" stroke="#fff" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <div class="project-card-content">
+                        <h3>Linked List Implementation</h3>
+                        <p>Custom implementation of linked list data structure in C++ with various operations and memory management.</p>
                         <div class="project-tags">
                             <span class="tech-tag">C++</span>
-                            <span class="tech-tag">C++</span>
+                            <span class="tech-tag">Data Structures</span>
                         </div>
+                        <a href="https://github.com/Javi1591/LinkedListCpp" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-card-image">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OOP Concepts Demo Project">
+                            <rect width="400" height="300" fill="#00599C"/>
+                            <rect x="150" y="80" width="100" height="60" fill="#FA4616" opacity="0.9"/>
+                            <rect x="130" y="140" width="60" height="80" fill="#FA4616" opacity="0.7"/>
+                            <rect x="210" y="140" width="60" height="80" fill="#FA4616" opacity="0.7"/>
+                        </svg>
+                    </div>
+                    <div class="project-card-content">
+                        <h3>OOP Concepts Demo</h3>
+                        <p>Demonstration of polymorphism and inheritance principles in C++ with practical examples and design patterns.</p>
+                        <div class="project-tags">
+                            <span class="tech-tag">C++</span>
+                            <span class="tech-tag">OOP</span>
+                        </div>
+                        <a href="https://github.com/Javi1591/Polymorphism_Inheritance_C" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-card-image">
+                        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phonebook Application Project">
+                            <rect width="400" height="300" fill="#239120"/>
+                            <rect x="100" y="80" width="200" height="140" fill="#FA4616" opacity="0.2" rx="10"/>
+                            <circle cx="150" cy="120" r="20" fill="#fff"/>
+                            <circle cx="250" cy="120" r="20" fill="#fff"/>
+                            <line x1="150" y1="180" x2="250" y2="180" stroke="#fff" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <div class="project-card-content">
+                        <h3>Phonebook Application</h3>
+                        <p>Contact management system in C# with search, add, edit, and delete functionality using collections.</p>
+                        <div class="project-tags">
+                            <span class="tech-tag">C#</span>
+                            <span class="tech-tag">Collections</span>
+                        </div>
+                        <a href="https://github.com/Javi1591/PhonebookTwo" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub →</a>
                     </div>
                 </div>
             </div>
@@ -141,12 +262,12 @@
     </section>
 
     <!-- Photo Gallery Section -->
-    <section id="gallery" class="section gallery-section">
+    <section id="gallery" class="section gallery-section" aria-labelledby="gallery-title">
         <div class="container">
-            <h2 class="section-title">Photo Gallery</h2>
+            <h2 id="gallery-title" class="section-title">Photo Gallery</h2>
             <div class="gallery-grid">
                 <div class="gallery-item fade-in">
-                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gallery Image 1">
                         <rect width="400" height="400" fill="#0021A5"/>
                         <circle cx="200" cy="200" r="100" fill="#FA4616" opacity="0.7"/>
                     </svg>
@@ -185,14 +306,15 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer" role="contentinfo">
         <div class="container">
-            <p>&copy; 2026 Xavier Nazario's Portfolio</p>
+            <p>&copy; <span id="currentYear">2026</span> Xavier Nazario - Game Developer Portfolio</p>
             <ul class="footer-links">
-                <li><a href="https://github.com/Javi1591" target="_blank" rel="noopener noreferrer">Github</a></li>
-                <li><a href="https://www.linkedin.com/in/xavier-nazario-44287b267/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://github.com/Javi1591" target="_blank" rel="noopener noreferrer" aria-label="Visit Xavier Nazario's GitHub profile">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/xavier-nazario-44287b267/" target="_blank" rel="noopener noreferrer" aria-label="Visit Xavier Nazario's LinkedIn profile">LinkedIn</a></li>
             </ul>
         </div>
     </footer>
