@@ -3,6 +3,26 @@ const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
 const navMenu = document.querySelector('.nav-menu');
 const navLinks = document.querySelectorAll('.nav-link');
 
+// Dark Mode Toggle
+const darkModeToggle = document.querySelector('.dark-mode-toggle');
+const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+// Check for saved user preference, if any, on page load
+const currentTheme = localStorage.getItem('theme');
+if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+    document.body.classList.add('dark-mode');
+}
+
+if (darkModeToggle) {
+    darkModeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        
+        // Save preference
+        const theme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+        localStorage.setItem('theme', theme);
+    });
+}
+
 // Check if elements exist before adding event listeners
 if (mobileMenuToggle && navMenu) {
     mobileMenuToggle.addEventListener('click', () => {
@@ -246,3 +266,167 @@ window.addEventListener('load', () => {
 // Development console messages
 console.log('%c🎮 Game Developer Portfolio', 'color: #0021A5; font-size: 20px; font-weight: bold;');
 console.log('%c🐊 Go Gators!', 'color: #FA4616; font-size: 16px; font-weight: bold;');
+
+// Contact Form Validation
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const subjectInput = document.getElementById('subject');
+    const messageInput = document.getElementById('message');
+    const formStatus = document.querySelector('.form-status');
+    
+    // Email validation regex
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+    // Validation functions
+    function validateName() {
+        const value = nameInput.value.trim();
+        const errorMsg = nameInput.nextElementSibling;
+        
+        if (value === '') {
+            nameInput.classList.add('error');
+            errorMsg.textContent = 'Name is required';
+            return false;
+        } else if (value.length < 2) {
+            nameInput.classList.add('error');
+            errorMsg.textContent = 'Name must be at least 2 characters';
+            return false;
+        } else {
+            nameInput.classList.remove('error');
+            errorMsg.textContent = '';
+            return true;
+        }
+    }
+    
+    function validateEmail() {
+        const value = emailInput.value.trim();
+        const errorMsg = emailInput.nextElementSibling;
+        
+        if (value === '') {
+            emailInput.classList.add('error');
+            errorMsg.textContent = 'Email is required';
+            return false;
+        } else if (!emailRegex.test(value)) {
+            emailInput.classList.add('error');
+            errorMsg.textContent = 'Please enter a valid email address';
+            return false;
+        } else {
+            emailInput.classList.remove('error');
+            errorMsg.textContent = '';
+            return true;
+        }
+    }
+    
+    function validateSubject() {
+        const value = subjectInput.value.trim();
+        const errorMsg = subjectInput.nextElementSibling;
+        
+        if (value === '') {
+            subjectInput.classList.add('error');
+            errorMsg.textContent = 'Subject is required';
+            return false;
+        } else {
+            subjectInput.classList.remove('error');
+            errorMsg.textContent = '';
+            return true;
+        }
+    }
+    
+    function validateMessage() {
+        const value = messageInput.value.trim();
+        const errorMsg = messageInput.nextElementSibling;
+        
+        if (value === '') {
+            messageInput.classList.add('error');
+            errorMsg.textContent = 'Message is required';
+            return false;
+        } else if (value.length < 10) {
+            messageInput.classList.add('error');
+            errorMsg.textContent = 'Message must be at least 10 characters';
+            return false;
+        } else {
+            messageInput.classList.remove('error');
+            errorMsg.textContent = '';
+            return true;
+        }
+    }
+    
+    // Real-time validation
+    nameInput.addEventListener('blur', validateName);
+    emailInput.addEventListener('blur', validateEmail);
+    subjectInput.addEventListener('blur', validateSubject);
+    messageInput.addEventListener('blur', validateMessage);
+    
+    // Form submission
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Validate all fields
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isSubjectValid = validateSubject();
+        const isMessageValid = validateMessage();
+        
+        if (isNameValid && isEmailValid && isSubjectValid && isMessageValid) {
+            const submitBtn = contactForm.querySelector('.submit-btn');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnLoading = submitBtn.querySelector('.btn-loading');
+            
+            // Show loading state
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+            formStatus.className = 'form-status';
+            formStatus.style.display = 'none';
+            
+            // Simulate form submission (replace with actual form handling)
+            setTimeout(() => {
+                // Success
+                formStatus.className = 'form-status success';
+                formStatus.textContent = 'Thank you! Your message has been sent successfully.';
+                contactForm.reset();
+                
+                // Remove loading state
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    formStatus.style.display = 'none';
+                }, 5000);
+                
+                // In production, you would send the form data to a server:
+                /*
+                const formData = new FormData(contactForm);
+                try {
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (response.ok) {
+                        formStatus.className = 'form-status success';
+                        formStatus.textContent = 'Thank you! Your message has been sent.';
+                        contactForm.reset();
+                    } else {
+                        throw new Error('Failed to send message');
+                    }
+                } catch (error) {
+                    formStatus.className = 'form-status error';
+                    formStatus.textContent = 'Sorry, there was an error sending your message. Please try again.';
+                } finally {
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                }
+                */
+            }, 1500);
+        } else {
+            // Focus on first error
+            if (!isNameValid) nameInput.focus();
+            else if (!isEmailValid) emailInput.focus();
+            else if (!isSubjectValid) subjectInput.focus();
+            else if (!isMessageValid) messageInput.focus();
+        }
+    });
+}

@@ -43,6 +43,10 @@
         "knowsAbout": ["Game Development", "C#", "C++", "Java", "JavaScript", "Software Engineering"]
     }
     </script>
+    
+    <!-- Privacy-Friendly Analytics (Plausible) -->
+    <!-- Uncomment and add your domain when ready -->
+    <!-- <script defer data-domain="yourdomain.com" src="https://plausible.io/js/script.js"></script> -->
 </head>
 <body>
     <!-- Skip to main content for accessibility -->
@@ -63,8 +67,12 @@
                 <li role="none"><a href="#skills" class="nav-link" role="menuitem">Skills</a></li>
                 <li role="none"><a href="#current-project" class="nav-link" role="menuitem">Current Project</a></li>
                 <li role="none"><a href="#past-projects" class="nav-link" role="menuitem">Past Projects</a></li>
-                <li role="none"><a href="#gallery" class="nav-link" role="menuitem">Gallery</a></li>
+                <li role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
             </ul>
+            <button class="dark-mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <span class="sun-icon">☀️</span>
+                <span class="moon-icon">🌙</span>
+            </button>
         </div>
     </nav>
 
@@ -261,49 +269,40 @@
         </div>
     </section>
 
-    <!-- Photo Gallery Section -->
-    <section id="gallery" class="section gallery-section" aria-labelledby="gallery-title">
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-title">
         <div class="container">
-            <h2 id="gallery-title" class="section-title">Photo Gallery</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item fade-in">
-                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gallery Image 1">
-                        <rect width="400" height="400" fill="#0021A5"/>
-                        <circle cx="200" cy="200" r="100" fill="#FA4616" opacity="0.7"/>
-                    </svg>
+            <h2 id="contact-title" class="section-title">Get In Touch</h2>
+            <p class="contact-intro">Have a project in mind or want to collaborate? Feel free to reach out!</p>
+            <form class="contact-form" id="contactForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required aria-required="true" placeholder="Your name">
+                        <span class="error-message" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required aria-required="true" placeholder="your.email@example.com">
+                        <span class="error-message" role="alert"></span>
+                    </div>
                 </div>
-                <div class="gallery-item fade-in">
-                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="400" height="400" fill="#FA4616"/>
-                        <rect x="100" y="100" width="200" height="200" fill="#0021A5" opacity="0.7"/>
-                    </svg>
+                <div class="form-group">
+                    <label for="subject">Subject <span class="required">*</span></label>
+                    <input type="text" id="subject" name="subject" required aria-required="true" placeholder="What's this about?">
+                    <span class="error-message" role="alert"></span>
                 </div>
-                <div class="gallery-item fade-in">
-                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="400" height="400" fill="#0021A5"/>
-                        <polygon points="200,100 300,300 100,300" fill="#FA4616" opacity="0.7"/>
-                    </svg>
+                <div class="form-group">
+                    <label for="message">Message <span class="required">*</span></label>
+                    <textarea id="message" name="message" rows="6" required aria-required="true" placeholder="Your message here..."></textarea>
+                    <span class="error-message" role="alert"></span>
                 </div>
-                <div class="gallery-item fade-in">
-                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="400" height="400" fill="#FA4616"/>
-                        <circle cx="150" cy="150" r="80" fill="#0021A5" opacity="0.7"/>
-                        <circle cx="250" cy="250" r="80" fill="#0021A5" opacity="0.7"/>
-                    </svg>
-                </div>
-                <div class="gallery-item fade-in">
-                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="400" height="400" fill="#0021A5"/>
-                        <rect x="50" y="150" width="300" height="100" fill="#FA4616" opacity="0.7"/>
-                    </svg>
-                </div>
-                <div class="gallery-item fade-in">
-                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="400" height="400" fill="#FA4616"/>
-                        <polygon points="200,50 350,350 50,350" fill="#0021A5" opacity="0.7"/>
-                    </svg>
-                </div>
-            </div>
+                <button type="submit" class="submit-btn">
+                    <span class="btn-text">Send Message</span>
+                    <span class="btn-loading" style="display: none;">Sending...</span>
+                </button>
+                <div class="form-status" role="status" aria-live="polite"></div>
+            </form>
         </div>
     </section>
     </main>
@@ -311,7 +310,7 @@
     <!-- Footer -->
     <footer class="footer" role="contentinfo">
         <div class="container">
-            <p>&copy; <span id="currentYear">2026</span> Xavier Nazario - Game Developer Portfolio</p>
+            <p>&copy; <span id="currentYear">2026</span> Xavier Nazario - Developer Portfolio</p>
             <ul class="footer-links">
                 <li><a href="https://github.com/Javi1591" target="_blank" rel="noopener noreferrer" aria-label="Visit Xavier Nazario's GitHub profile">GitHub</a></li>
                 <li><a href="https://www.linkedin.com/in/xavier-nazario-44287b267/" target="_blank" rel="noopener noreferrer" aria-label="Visit Xavier Nazario's LinkedIn profile">LinkedIn</a></li>
