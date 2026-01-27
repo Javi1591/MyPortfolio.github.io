@@ -380,47 +380,35 @@ if (contactForm) {
             formStatus.className = 'form-status';
             formStatus.style.display = 'none';
             
-            // Simulate form submission (replace with actual form handling)
-            setTimeout(() => {
-                // Success
-                formStatus.className = 'form-status success';
-                formStatus.textContent = 'Thank you! Your message has been sent successfully.';
-                contactForm.reset();
-                
-                // Remove loading state
-                submitBtn.classList.remove('loading');
-                submitBtn.disabled = false;
-                
-                // Hide success message after 5 seconds
-                setTimeout(() => {
-                    formStatus.style.display = 'none';
-                }, 5000);
-                
-                // In production, you would send the form data to a server:
-                /*
-                const formData = new FormData(contactForm);
-                try {
-                    const response = await fetch('/api/contact', {
-                        method: 'POST',
-                        body: formData
-                    });
+            // Send email using EmailJS
+            const serviceID = 'service_fc5k66s'; // Get from EmailJS dashboard
+            const templateID = 'template_xc6rk68'; // Get from EmailJS dashboard
+            
+            emailjs.sendForm(serviceID, templateID, contactForm)
+                .then(() => {
+                    // Success
+                    formStatus.className = 'form-status success';
+                    formStatus.textContent = 'Thank you! Your message has been sent successfully.';
+                    contactForm.reset();
                     
-                    if (response.ok) {
-                        formStatus.className = 'form-status success';
-                        formStatus.textContent = 'Thank you! Your message has been sent.';
-                        contactForm.reset();
-                    } else {
-                        throw new Error('Failed to send message');
-                    }
-                } catch (error) {
-                    formStatus.className = 'form-status error';
-                    formStatus.textContent = 'Sorry, there was an error sending your message. Please try again.';
-                } finally {
+                    // Remove loading state
                     submitBtn.classList.remove('loading');
                     submitBtn.disabled = false;
-                }
-                */
-            }, 1500);
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        formStatus.style.display = 'none';
+                    }, 5000);
+                }, (error) => {
+                    // Error
+                    formStatus.className = 'form-status error';
+                    formStatus.textContent = 'Sorry, there was an error sending your message. Please try again.';
+                    
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                    
+                    console.error('EmailJS Error:', error);
+                });
         } else {
             // Focus on first error
             if (!isNameValid) nameInput.focus();
