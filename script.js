@@ -155,7 +155,7 @@ const progressObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             // Trigger progress bar animation
-            const targetWidth = progressBar.style.width;
+            const targetWidth = getComputedStyle(progressBar).width;
             progressBar.style.width = '0%';
             setTimeout(() => {
                 progressBar.style.width = targetWidth;
