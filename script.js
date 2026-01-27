@@ -385,7 +385,8 @@ if (contactForm) {
             const templateID = 'template_xc6rk68'; // Get from EmailJS dashboard
             
             emailjs.sendForm(serviceID, templateID, contactForm)
-                .then(() => {
+                .then((response) => {
+                    console.log('SUCCESS!', response.status, response.text);
                     // Success
                     formStatus.className = 'form-status success';
                     formStatus.textContent = 'Thank you! Your message has been sent successfully.';
@@ -400,14 +401,13 @@ if (contactForm) {
                         formStatus.style.display = 'none';
                     }, 5000);
                 }, (error) => {
+                    console.error('FAILED...', error);
                     // Error
                     formStatus.className = 'form-status error';
-                    formStatus.textContent = 'Sorry, there was an error sending your message. Please try again.';
+                    formStatus.textContent = 'Sorry, there was an error sending your message. Please try again. Error: ' + error.text;
                     
                     submitBtn.classList.remove('loading');
                     submitBtn.disabled = false;
-                    
-                    console.error('EmailJS Error:', error);
                 });
         } else {
             // Focus on first error
