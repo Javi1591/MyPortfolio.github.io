@@ -271,8 +271,8 @@ console.log('%c🐊 Go Gators!', 'color: #FA4616; font-size: 16px; font-weight: 
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
-    const nameInput = document.getElementById('name');
-    const emailInput = document.getElementById('email');
+    const nameInput = document.getElementById('from_name');
+    const emailInput = document.getElementById('from_email');
     const subjectInput = document.getElementById('subject');
     const messageInput = document.getElementById('message');
     const formStatus = document.querySelector('.form-status');
