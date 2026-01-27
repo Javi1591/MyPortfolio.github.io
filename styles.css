@@ -132,7 +132,7 @@ body {
 
 /* Hero Section */
 .hero {
-    height: 100vh;
+    min-height: 100vh;
     background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-bg) 100%);
     display: flex;
     align-items: center;
@@ -140,6 +140,7 @@ body {
     text-align: center;
     position: relative;
     overflow: hidden;
+    padding: 100px 20px 80px;
 }
 
 .hero::before {
@@ -162,39 +163,55 @@ body {
     position: relative;
     z-index: 1;
     padding: 20px;
+    max-width: 1200px;
+    width: 100%;
 }
 
 .hero-content h1 {
     font-size: 4rem;
     color: var(--white);
-    margin-bottom: 20px;
+    margin-bottom: 50px;
     animation: fadeInUp 1s ease;
 }
 
-.hero-subtitle {
-    font-size: 1.8rem;
-    color: var(--secondary-orange);
-    margin-bottom: 30px;
-    animation: fadeInUp 1s ease 0.2s both;
+.hero-about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    text-align: left;
+    margin-top: 40px;
 }
 
-.cta-button {
-    display: inline-block;
-    padding: 15px 40px;
-    background-color: var(--secondary-orange);
+.hero-about-text p {
+    font-size: 1.1rem;
     color: var(--white);
-    text-decoration: none;
-    border-radius: 50px;
-    font-weight: bold;
-    transition: all 0.3s ease;
-    animation: fadeInUp 1s ease 0.4s both;
+    line-height: 1.8;
 }
 
-.cta-button:hover {
-    background-color: var(--white);
-    color: var(--primary-blue);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(250, 70, 22, 0.3);
+.hero-about-image {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-about-image .profile-placeholder {
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.hero-about-image .profile-placeholder:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.hero-about-image .profile-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 /* Section Styles */
@@ -219,51 +236,6 @@ body {
     width: 80px;
     height: 4px;
     background-color: var(--secondary-orange);
-}
-
-/* About Section */
-.about-section {
-    background-color: var(--light-bg);
-}
-
-.about-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-}
-
-.about-text p {
-    margin-bottom: 20px;
-    font-size: 1.1rem;
-    color: var(--text-light);
-}
-
-.about-image {
-    display: flex;
-    justify-content: center;
-}
-
-.profile-placeholder {
-    width: 300px;
-    height: 300px;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 33, 165, 0.2);
-    transition: transform 0.3s ease;
-}
-
-.profile-placeholder:hover {
-    transform: scale(1.05) rotate(2deg);
-}
-
-.profile-placeholder svg,
-.profile-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    display: block;
 }
 
 /* Skills Section */
@@ -615,13 +587,14 @@ body {
         font-size: 2.5rem;
     }
 
-    .hero-subtitle {
-        font-size: 1.3rem;
-    }
-
-    .about-content {
+    .hero-about-content {
         grid-template-columns: 1fr;
         gap: 40px;
+    }
+
+    .hero-about-image .profile-placeholder {
+        width: 250px;
+        height: 250px;
     }
 
     .current-project-content {
@@ -650,15 +623,16 @@ body {
 @media (max-width: 480px) {
     .hero-content h1 {
         font-size: 2rem;
+        margin-bottom: 30px;
     }
 
-    .hero-subtitle {
-        font-size: 1.1rem;
+    .hero-about-text p {
+        font-size: 1rem;
     }
 
-    .cta-button {
-        padding: 12px 30px;
-        font-size: 0.9rem;
+    .hero-about-image .profile-placeholder {
+        width: 200px;
+        height: 200px;
     }
 
     .section {
@@ -668,10 +642,5 @@ body {
     .section-title {
         font-size: 1.8rem;
         margin-bottom: 40px;
-    }
-
-    .profile-placeholder {
-        width: 200px;
-        height: 200px;
     }
 }
